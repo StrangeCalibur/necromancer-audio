@@ -15,9 +15,9 @@ import build
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_ROOTS = {"src", "tests", "tools", "docs", ".github", "assets"}
 BINARY_SOURCE_FILES = {"assets/AppIcon.png": b"\x89PNG\r\n\x1a\n"}
-ALLOWED_TOP = {".gitignore", "AGENTS.md", "README.md", "LICENSE", "VERSION", "Makefile",
+ALLOWED_TOP = {".gitignore", "README.md", "LICENSE", "VERSION", "Makefile",
                "dependencies.json", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md", "CONTRIBUTING.md"}
-PROJECT_ONLY = {"CONTINUUM_AGENT_INSTRUCTIONS.md", ".continuum/.gitignore",
+PROJECT_ONLY = {"AGENTS.md", "CONTINUUM_AGENT_INSTRUCTIONS.md", ".continuum/.gitignore",
                 ".continuum/kanban.project.json", ".continuum/kanban.setup.md",
                 ".continuum/agent.onboarding.md", ".continuum/custom-instructions-snippet.md",
                 ".continuum/agent_enter.py", ".continuum/install_agent_instructions.py",
@@ -72,9 +72,6 @@ def source_files():
         else:
             data.decode("utf-8")
         scan_bytes(data, name)
-        if name == "AGENTS.md":
-            data = re.sub(rb"<!-- continuum-agent-fast-path:start -->.*?<!-- continuum-agent-fast-path:end -->\s*",
-                          b"", data, flags=re.DOTALL)
         files.append((name, data, 0o644))
     return files
 

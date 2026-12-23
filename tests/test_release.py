@@ -91,7 +91,7 @@ class SourceCoordinationTests(unittest.TestCase):
                 (root / "assets/AppIcon.png").write_bytes(b"changed icon")
                 self.assertNotEqual(original, release.build.source_fingerprint())
 
-    def test_project_coordination_is_omitted_and_agent_block_is_removed(self):
+    def test_project_coordination_and_agents_file_are_omitted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / ".continuum").mkdir()
@@ -101,7 +101,7 @@ class SourceCoordinationTests(unittest.TestCase):
             names = b".continuum/kanban.project.json\0CONTINUUM_AGENT_INSTRUCTIONS.md\0AGENTS.md\0"
             with mock.patch.object(release, "ROOT", root), mock.patch.object(release, "git", side_effect=[b"", names]):
                 files = release.source_files()
-            self.assertEqual(files, [("AGENTS.md", b"# Standalone instructions\n", 0o644)])
+            self.assertEqual(files, [])
 
     def test_tracked_secret_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
