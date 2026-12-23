@@ -1,8 +1,10 @@
-# Necromancer Audio — Mbox 2
+# Necromancer Audio — Digidesign Mbox 2 USB driver for Apple silicon Macs
 
 Experimental open source macOS support for the original Digidesign/Avid **Mbox 2 USB** interface. MIT licensed, with a user-space USB transport and a CoreAudio HAL plug-in.
 
 **`0.1.0-beta.1` is the first public audio beta for Apple silicon, with a signed and notarized native installer.** The owner reports successful installation, playback and recording on additional laptops using the preceding notarized candidate. Exact laptop models and macOS versions were not supplied; this is not a compatibility matrix or a production-readiness claim. See [qualification](docs/QUALIFICATION.md).
+
+[Project website](https://www.strangecalibur.io/work/necromancer-audio/) · [Download signed macOS beta (DMG)](https://github.com/StrangeCalibur/necromancer-audio/releases/download/v0.1.0-beta.1/necromancer-audio-0.1.0-beta.1-macos-arm64-setup.dmg) · [Release notes](https://github.com/StrangeCalibur/necromancer-audio/releases/tag/v0.1.0-beta.1)
 
 ## Get the public beta
 
